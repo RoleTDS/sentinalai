@@ -1,0 +1,5 @@
+streamlit
+pandas
+pyexasol
+python-dotenv
+openai
