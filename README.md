@@ -40,14 +40,14 @@ SentinelAI ingests enterprise AI usage logs into **Exasol**, evaluates individua
 
 SentinelAI avoids black-box scoring by utilising an explainable, deterministic mathematical model:
 
-1. **Behavior Risk ($0\text{--}100$):**
-   $$\text{Behavior Risk} = \min(100, \, \text{Events} \times 1.0 + \text{Violations} \times 5.0 + \text{Confidential} \times 7.0 + \text{PII} \times 5.0 + \text{Avg Risk} \times 0.5)$$
+1. **Behavior Risk (0-100):**
+   `Behavior Risk = MIN(100, Events * 1.0 + Violations * 5.0 + Confidential * 7.0 + PII * 5.0 + Avg Risk * 0.5)`
 
-2. **Event Risk ($0\text{--}100$):**
-   $$\text{Event Risk} = \max(\text{RISK\_SCORE})$$
+2. **Event Risk (0-100):**
+   `Event Risk = MAX(RISK_SCORE)`
 
 3. **Overall Risk:**
-   $$\text{Overall Risk} = (0.40 \times \text{Event Risk}) + (0.60 \times \text{Behavior Risk})$$
+   `Overall Risk = (0.40 * Event Risk) + (0.60 * Behavior Risk)`
 
 | Overall Risk Score | Classification | Action Level |
 | :--- | :--- | :--- |
