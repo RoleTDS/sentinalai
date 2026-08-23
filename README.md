@@ -6,6 +6,8 @@
 
 SentinelAI provides enterprise security and SOC teams with real-time visibility, anomaly detection, and risk scoring for generative AI tool usage (ChatGPT, Claude, Gemini, Copilot). Powered by **Exasol** for high-performance data warehousing and **Google Gemini** as an automated AI Security Analyst, SentinelAI flags data leaks, policy violations, and risky behavioural patterns before they become compliance liabilities.
 
+Here is the demo video: https://youtu.be/mizQFCxzDhc
+
 ---
 
 ## 📌 Problem & Overview
