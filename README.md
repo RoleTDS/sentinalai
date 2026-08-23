@@ -1,6 +1,9 @@
 # SentinelAI 🛡️
 ### Enterprise AI Usage Security & Risk Monitoring
 
+**Live Application:** [https://sentinalai-demo.streamlit.app/](https://sentinalai-demo.streamlit.app/)
+**Demo Video:** [Link to your YouTube/Drive video here]
+
 SentinelAI provides enterprise security and SOC teams with real-time visibility, anomaly detection, and risk scoring for generative AI tool usage (ChatGPT, Claude, Gemini, Copilot). Powered by **Exasol** for high-performance data warehousing and **Google Gemini** as an automated AI Security Analyst, SentinelAI flags data leaks, policy violations, and risky behavioural patterns before they become compliance liabilities.
 
 ---
@@ -17,24 +20,27 @@ SentinelAI ingests enterprise AI usage logs into **Exasol**, evaluates individua
 ---
 
 ## 🏗️ Architecture & Data Flow
+
+```text
 [ AI Usage Logs / Telemetry ]
-│
-▼
+       │
+       ▼
 [ Exasol Warehouse ]
-│ (High-Performance SQL Queries)
-▼
+       │ (High-Performance SQL Queries)
+       ▼
 [ SentinelAI Risk Engine ]
 ├── Event Risk: MAX(Event Score)
-└-- Behavioural Risk: Weighted Anomaly Pattern
-│
-├──────────────────────────────┐
-▼                              ▼
+└── Behavioural Risk: Weighted Anomaly Pattern
+       │
+       ├──────────────────────────────┐
+       ▼                              ▼
 [ Streamlit SOC Dashboard ]      [ Gemini AI Analyst ]
 - Org Analytics & Metrics        - Contextual Assessment
 - Department Risk Breakdown      - Evidence Breakdown
 - Employee Risk Profiles         - Recommended Actions
+```
 
-  ---
+---
 
 ## ⚙️ Deterministic Risk Engine Formula
 
@@ -62,7 +68,7 @@ SentinelAI avoids black-box scoring by utilising an explainable, deterministic m
 
 * **Enterprise Security Overview:** High-level metrics tracking total events, policy violation rates, high-risk data exposures, and department breakdowns.
 * **Employee Behaviour Profiling:** Granular risk scoring distinguishing between one-off high-risk prompts and persistent behavioural violations.
-* **Gemini AI Security Analyst:*Synthesiseses structured event telemetry into clear enterprise risk assessments (`RISK LEVEL`, `WHY IT MATTERS`, `RECOMMENDED ACTION`).
+* **Gemini AI Security Analyst:** Synthesises structured event telemetry into clear enterprise risk assessments (`RISK LEVEL`, `WHY IT MATTERS`, `RECOMMENDED ACTION`).
 * **High-Risk Event Log:** Real-time log inspector filtering individual critical AI interactions.
 * **Hybrid Data Architecture:** Connects live to Exasol warehouses with automated graceful fallback to local data for offline demos.
 
@@ -96,3 +102,42 @@ sentinalai/
 ├── ai_usage_data.csv      # Security event dataset (10,000 events)
 ├── requirements.txt       # Project dependencies
 └── README.md              # Project documentation
+```
+
+---
+
+## 🚦 Deployment & Run Guide
+
+### Option 1: Live Cloud Demo (Recommended)
+SentinelAI is actively deployed and hosted on Streamlit Community Cloud.
+**Live URL:** [https://sentinalai-demo.streamlit.app/](https://sentinalai-demo.streamlit.app/)
+
+### Option 2: Local Deployment
+To run the SentinelAI dashboard locally on your own machine:
+
+1. **Clone the repository:**
+   ```bash
+   git clone https://github.com/RoleTDS/sentinalai.git
+   cd sentinalai
+   ```
+2. **Install the required Python dependencies:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. **Configure Environment Variables:**
+   Create a `.env` file in the root directory and add your credentials:
+   ```ini
+   EXASOL_DSN=localhost:8563
+   EXASOL_USER=sys
+   EXASOL_PASSWORD=your_password
+   GEMINI_API_KEY=your_gemini_api_key
+   ```
+4. **Database Setup & Ingestion (Optional for local Exasol testing):**
+   ```bash
+   python setup_database.py
+   python load_data.py
+   ```
+5. **Launch the Dashboard:**
+   ```bash
+   streamlit run dashboard.py
+   ```
